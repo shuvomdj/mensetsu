@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7-Eleven Interview Renshu</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --green: #118548;
+      --orange: #f58220;
+      --red: #e31b23;
+      --soft-green: #e8f7ef;
+      --soft-orange: #fff3e8;
+      --soft-red: #fff0f0;
+      --shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(17,133,72,.10), transparent 30%),
+        radial-gradient(circle at top right, rgba(245,130,32,.10), transparent 28%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      padding: 22px;
+    }
+
+    aside, main {
+      min-width: 0;
+    }
+
+    .brand {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(229,231,235,.9);
+    }
+
+    .stripe {
+      height: 9px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .stripe span:nth-child(1) { background: var(--green); }
+    .stripe span:nth-child(2) { background: var(--orange); }
+    .stripe span:nth-child(3) { background: var(--red); }
+
+    .brand-inner {
+      padding: 18px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      background: #fafafa;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .list-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      border: 1px solid rgba(229,231,235,.9);
+      height: calc(100vh - 190px);
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .list-top h2 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      outline: none;
+      font-size: 14px;
+      background: #fafafa;
+      margin-bottom: 10px;
+    }
+
+    .question-list {
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .q-item {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 11px;
+      text-align: left;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .q-item:hover {
+      transform: translateY(-1px);
+      border-color: rgba(17,133,72,.35);
+      box-shadow: 0 8px 18px rgba(17,24,39,.06);
+    }
+
+    .q-item.active {
+      background: linear-gradient(135deg, var(--soft-green), #fff);
+      border-color: rgba(17,133,72,.45);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--soft-orange);
+      color: #9a4d00;
+      font-weight: 800;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+
+    .q-title {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .q-bn {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .practice {
+      background: rgba(255,255,255,.72);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229,231,235,.9);
+      overflow: hidden;
+    }
+
+    .practice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(12px);
+    }
+
+    .practice-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .18s ease;
+      color: #111827;
+      background: #f3f4f6;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(.98);
+    }
+
+    .btn.primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn.orange {
+      background: var(--orange);
+      color: white;
+    }
+
+    .btn.red {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn.ghost {
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    .speed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+
+    .speed input {
+      width: 120px;
+      accent-color: var(--green);
+    }
+
+    .practice-body {
+      padding: 20px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-line {
+      height: 9px;
+      background: #e8eaef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 1%;
+      background: linear-gradient(90deg, var(--green), var(--orange), var(--red));
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid rgba(229,231,235,.9);
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 360px;
+    }
+
+    .section-card.question {
+      background: linear-gradient(180deg, #fff, var(--soft-green));
+    }
+
+    .section-card.answer {
+      background: linear-gradient(180deg, #fff, var(--soft-orange));
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(229,231,235,.9);
+      color: var(--muted);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reveal-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: .18s ease;
+    }
+
+    .reveal-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(17,133,72,.35);
+    }
+
+    .audio-btn {
+      color: white;
+      background: #111827;
+      border-color: #111827;
+    }
+
+    .text-box {
+      border: 1px dashed rgba(102,112,133,.45);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 90px;
+      margin-top: 12px;
+      background: rgba(255,255,255,.72);
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 8px;
+    }
+
+    .jp {
+      font-size: 25px;
+      line-height: 1.55;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .bn {
+      font-size: 19px;
+      line-height: 1.65;
+      font-weight: 700;
+    }
+
+    .placeholder {
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .wave {
+      height: 42px;
+      margin: 10px 0 2px;
+      display: none;
+      align-items: center;
+      gap: 3px;
+      color: #111827;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .wave.active {
+      display: flex;
+    }
+
+    .bar {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: currentColor;
+      border-radius: 999px;
+      animation: bounce .75s infinite ease-in-out;
+    }
+
+    .bar:nth-child(2n) { animation-delay: .08s; height: 24px; }
+    .bar:nth-child(3n) { animation-delay: .14s; height: 30px; }
+    .bar:nth-child(4n) { animation-delay: .20s; height: 22px; }
+    .bar:nth-child(5n) { animation-delay: .26s; height: 34px; }
+
+    @keyframes bounce {
+      0%, 100% { transform: scaleY(.45); opacity: .55; }
+      50% { transform: scaleY(1.25); opacity: 1; }
+    }
+
+    .tips {
+      margin-top: 18px;
+      border-radius: 22px;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .tips strong {
+      color: var(--text);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 16px 20px 20px;
+    }
+
+    @media (max-width: 1000px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .list-card {
+        height: 360px;
+        min-height: 360px;
+      }
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app {
+        padding: 12px;
+      }
+      .practice-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+      .jp {
+        font-size: 22px;
+      }
+      .bn {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="stripe"><span></span><span></span><span></span></div>
+        <div class="brand-inner">
+          <h1>Interview Renshu<br>7-Eleven Part-Time</h1>
+          <p class="subtitle">Question first, then reveal Hiragana/Bangla. Audio uses your browser’s Japanese speech voice.</p>
+          <div class="stats">
+            <div class="stat"><strong id="totalCount">100</strong><span>Questions</span></div>
+            <div class="stat"><strong id="currentNo">1</strong><span>Current</span></div>
+            <div class="stat"><strong id="doneCount">0</strong><span>Done</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-card">
+        <div class="list-top">
+          <h2>Question List</h2>
+          <span class="pill">PDF/Excel data</span>
+        </div>
+        <input id="searchInput" class="search" placeholder="Search Hiragana or Bangla..." />
+        <div id="questionList" class="question-list"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="practice">
+        <div class="practice-header">
+          <div>
+            <h2>Renshu Practice</h2>
+            <p class="subtitle">Press <b>Start</b> to play the first question audio.</p>
+          </div>
+          <div class="controls">
+            <button class="btn primary" onclick="startPractice()">▶ Start</button>
+            <button class="btn ghost" onclick="prevQuestion()">← Back</button>
+            <button class="btn orange" onclick="nextQuestion()">Next →</button>
+            <button class="btn red" onclick="randomQuestion()">Random</button>
+            <label class="speed">Speed
+              <input id="speed" type="range" min="0.55" max="1.05" step="0.05" value="0.78" />
+            </label>
+          </div>
+        </div>
+
+        <div class="practice-body">
+          <div class="progress-wrap">
+            <div class="progress-line"><div id="progressFill" class="progress-fill"></div></div>
+            <div class="progress-text">
+              <span id="progressLabel">Question 1 of 100</span>
+              <span>Katakana words kept in katakana</span>
+            </div>
+          </div>
+
+          <div class="section-grid">
+            <section class="section-card question">
+              <div class="section-title">
+                <h3>Question Section</h3>
+                <span class="pill">しつもん</span>
+              </div>
+
+              <div class="button-row">
+                <button class="reveal-btn audio-btn" onclick="playQuestionAudio()">🔊 Audio</button>
+                <button class="reveal-btn" onclick="showQuestionHiragana()">Hiragana</button>
+                <button class="reveal-btn" onclick="showQuestionBangla()">Bangla</button>
+              </div>
+
+              <div id="questionWave" class="wave" aria-live="polite"></div>
+
+              <div class="text-box">
+                <div class="label">Hiragana / Katakana</div>
+                <div id="questionHiragana" class="jp placeholder">Click Hiragana to show the question.</div>
+              </div>
+
+              <div class="text-box">
+                <div class="label">Bangla Meaning</div>
+                <div id="questionBangla" class="bn placeholder">বাংলা দেখতে Bangla চাপো।</div>
+              </div>
+            </section>
+
+            <section class="section-card answer">
+              <div class="section-title">
+                <h3>Answer Section</h3>
+                <span class="pill">こたえ</span>
+              </div>
+
+              <div class="button-row">
+                <button class="reveal-btn audio-btn" onclick="playAnswerAudio()">🔊 Audio</button>
+                <button class="reveal-btn" onclick="showAnswerHiragana()">Hiragana</button>
+                <button class="reveal-btn" onclick="showAnswerBangla()">Bangla</button>
+              </div>
+
+              <div id="answerWave" class="wave" aria-live="polite"></div>
+
+              <div class="text-box">
+                <div class="label">Hiragana / Katakana</div>
+                <div id="answerHiragana" class="jp placeholder">Click Hiragana to show the answer.</div>
+              </div>
+
+              <div class="text-box">
+                <div class="label">Bangla Meaning</div>
+                <div id="answerBangla" class="bn placeholder">উত্তরের বাংলা দেখতে Bangla চাপো।</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="tips">
+            <strong>Practice tip:</strong> First listen to the audio. Then say your answer aloud. After that click Hiragana and Bangla to check. 
+            Some browsers block automatic sound, so press Start once if the first audio does not play.
+          </div>
+        </div>
+
+        <div class="footer-note">Copyright @ Shuvo 2026</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "id": 1,
+    "question_hiragana": "おなまえを おしえてください。",
+    "question_bangla": "আপনার নাম বলুন।",
+    "answer_hiragana": "わたしの なまえは スルタナ サイエダ ナルギスです。",
+    "answer_bangla": "আমার নাম সুলতানা সৈয়দা নার্গিস।"
+  },
+  {
+    "id": 2,
+    "question_hiragana": "なんさいですか。",
+    "question_bangla": "আপনার বয়স কত?",
+    "answer_hiragana": "さんじゅうはちっさいです。",
+    "answer_bangla": "আমার বয়স 38 বছর।"
+  },
+  {
+    "id": 3,
+    "question_hiragana": "どこの くにから きましたか。",
+    "question_bangla": "আপনি কোন দেশ থেকে এসেছেন?",
+    "answer_hiragana": "バングラデシュから きました。",
+    "answer_bangla": "আমি বাংলাদেশ থেকে এসেছি।"
+  },
+  {
+    "id": 4,
+    "question_hiragana": "いつ にほんに きましたか。",
+    "question_bangla": "আপনি কবে জাপানে এসেছেন?",
+    "answer_hiragana": "きょねん にほんに きました。",
+    "answer_bangla": "আমি গত বছর জাপানে এসেছি।"
+  },
+  {
+    "id": 5,
+    "question_hiragana": "いま どこに すんでいますか。",
+    "question_bangla": "এখন কোথায় থাকেন?",
+    "answer_hiragana": "このみせの ちかくに すんでいます。",
+    "answer_bangla": "আমি এই দোকানের কাছাকাছি থাকি।"
+  },
+  {
+    "id": 6,
+    "question_hiragana": "ここまで どうやって きましたか。",
+    "question_bangla": "এখানে কীভাবে এসেছেন?",
+    "answer_hiragana": "でんしゃで きました。",
+    "answer_bangla": "আমি ট্রেনে এসেছি।"
+  },
+  {
+    "id": 7,
+    "question_hiragana": "いえから ここまで なんぷん かかりますか。",
+    "question_bangla": "বাসা থেকে এখানে আসতে কত মিনিট লাগে?",
+    "answer_hiragana": "にじゅっぷんぐらい かかります。",
+    "answer_bangla": "প্রায় ২০ মিনিট লাগে।"
+  },
+  {
+    "id": 8,
+    "question_hiragana": "がっこうは どこですか。",
+    "question_bangla": "আপনার স্কুল কোথায়?",
+    "answer_hiragana": "ひろしまの にほんごがっこうです。",
+    "answer_bangla": "হিরোশিমার একটি জাপানি ভাষার স্কুল।"
+  },
+  {
+    "id": 9,
+    "question_hiragana": "がっこうで なにを べんきょうしていますか。",
+    "question_bangla": "স্কুলে কী পড়ছেন?",
+    "answer_hiragana": "にほんごを べんきょうしています。",
+    "answer_bangla": "আমি জাপানি ভাষা পড়ছি।"
+  },
+  {
+    "id": 10,
+    "question_hiragana": "がっこうは なんじから なんじまでですか。",
+    "question_bangla": "স্কুল কয়টা থেকে কয়টা পর্যন্ত?",
+    "answer_hiragana": "くじから さんじまでです。",
+    "answer_bangla": "স্কুল ৯টা থেকে ৩টা পর্যন্ত।"
+  },
+  {
+    "id": 11,
+    "question_hiragana": "にほんごを どのくらい べんきょうしましたか。",
+    "question_bangla": "কতদিন জাপানি পড়েছেন?",
+    "answer_hiragana": "いちねんぐらい べんきょうしました。",
+    "answer_bangla": "প্রায় এক বছর পড়েছি।"
+  },
+  {
+    "id": 12,
+    "question_hiragana": "にほんごで はなすことが できますか。",
+    "question_bangla": "জাপানিতে কথা বলতে পারেন?",
+    "answer_hiragana": "はい、かんたんな にほんごなら はなせます。",
+    "answer_bangla": "হ্যাঁ, সহজ জাপানি হলে বলতে পারি।"
+  },
+  {
+    "id": 13,
+    "question_hiragana": "にほんごを きくことが できますか。",
+    "question_bangla": "জাপানি শুনে বুঝতে পারেন?",
+    "answer_hiragana": "はい、ゆっくりなら わかります。",
+    "answer_bangla": "হ্যাঁ, ধীরে বললে বুঝতে পারি।"
+  },
+  {
+    "id": 14,
+    "question_hiragana": "ひらがなを よむことが できますか。",
+    "question_bangla": "হিরাগানা পড়তে পারেন?",
+    "answer_hiragana": "はい、よむことが できます。",
+    "answer_bangla": "হ্যাঁ, পড়তে পারি।"
+  },
+  {
+    "id": 15,
+    "question_hiragana": "かたかなを よむことが できますか。",
+    "question_bangla": "কাতাকানা পড়তে পারেন?",
+    "answer_hiragana": "はい、すこし よめます。",
+    "answer_bangla": "হ্যাঁ, একটু পড়তে পারি।"
+  },
+  {
+    "id": 16,
+    "question_hiragana": "かんじを すこし よむことが できますか。",
+    "question_bangla": "কিছু কানজি পড়তে পারেন?",
+    "answer_hiragana": "はい、すこしだけ よめます。",
+    "answer_bangla": "হ্যাঁ, অল্প পড়তে পারি।"
+  },
+  {
+    "id": 17,
+    "question_hiragana": "セブンイレブンで はたらきたい りゆうは なんですか。",
+    "question_bangla": "7-Eleven-এ কাজ করতে চান কেন?",
+    "answer_hiragana": "せっきゃくを べんきょうしたいからです。",
+    "answer_bangla": "কারণ আমি কাস্টমার সার্ভিস শিখতে চাই।"
+  },
+  {
+    "id": 18,
+    "question_hiragana": "どうして このみせを えらびましたか。",
+    "question_bangla": "কেন এই দোকানটি বেছে নিয়েছেন?",
+    "answer_hiragana": "いえから ちかくて、かよいやすいからです。",
+    "answer_bangla": "কারণ বাসা থেকে কাছে এবং যাতায়াত সহজ।"
+  },
+  {
+    "id": 19,
+    "question_hiragana": "こんびにで はたらいたことが ありますか。",
+    "question_bangla": "আগে কনভিনিতে কাজ করেছেন?",
+    "answer_hiragana": "いいえ、まだ ありません。でも がんばります。",
+    "answer_bangla": "না, এখনো করিনি। কিন্তু চেষ্টা করব।"
+  },
+  {
+    "id": 20,
+    "question_hiragana": "あるばいとの けいけんが ありますか。",
+    "question_bangla": "পার্ট-টাইম কাজের অভিজ্ঞতা আছে?",
+    "answer_hiragana": "はい、すこし あります。",
+    "answer_bangla": "হ্যাঁ, একটু অভিজ্ঞতা আছে।"
+  },
+  {
+    "id": 21,
+    "question_hiragana": "まえは どんな しごとを しましたか。",
+    "question_bangla": "আগে কী ধরনের কাজ করেছেন?",
+    "answer_hiragana": "まえは レストランで そうじを しました。",
+    "answer_bangla": "আগে রেস্টুরেন্টে পরিষ্কার করার কাজ করেছি।"
+  },
+  {
+    "id": 22,
+    "question_hiragana": "レジを したことが ありますか。",
+    "question_bangla": "ক্যাশ রেজিস্টার করেছেন?",
+    "answer_hiragana": "いいえ、ありません。おしえて もらえれば がんばります。",
+    "answer_bangla": "না, করিনি। শিখিয়ে দিলে চেষ্টা করব।"
+  },
+  {
+    "id": 23,
+    "question_hiragana": "そうじを することは できますか。",
+    "question_bangla": "পরিষ্কার-পরিচ্ছন্নতার কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 24,
+    "question_hiragana": "しなだしを することは できますか。",
+    "question_bangla": "পণ্য সাজানোর কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 25,
+    "question_hiragana": "おきゃくさんと はなすことは すきですか。",
+    "question_bangla": "কাস্টমারের সঙ্গে কথা বলতে পছন্দ করেন?",
+    "answer_hiragana": "はい、すきです。",
+    "answer_bangla": "হ্যাঁ, পছন্দ করি।"
+  },
+  {
+    "id": 26,
+    "question_hiragana": "せっきゃくを したことが ありますか。",
+    "question_bangla": "কাস্টমার সার্ভিস করেছেন?",
+    "answer_hiragana": "すこし あります。",
+    "answer_bangla": "একটু অভিজ্ঞতা আছে।"
+  },
+  {
+    "id": 27,
+    "question_hiragana": "えがおで はなすことが できますか。",
+    "question_bangla": "হাসিমুখে কথা বলতে পারবেন?",
+    "answer_hiragana": "はい、えがおで はなします。",
+    "answer_bangla": "হ্যাঁ, হাসিমুখে কথা বলব।"
+  },
+  {
+    "id": 28,
+    "question_hiragana": "おおきい こえで あいさつできますか。",
+    "question_bangla": "জোরে/স্পষ্টভাবে অভিবাদন করতে পারবেন?",
+    "answer_hiragana": "はい、おおきい こえで あいさつします。",
+    "answer_bangla": "হ্যাঁ, স্পষ্টভাবে অভিবাদন করব।"
+  },
+  {
+    "id": 29,
+    "question_hiragana": "ていねいな ことばを つかうことが できますか。",
+    "question_bangla": "ভদ্র ভাষা ব্যবহার করতে পারবেন?",
+    "answer_hiragana": "はい、ていねいに はなします。",
+    "answer_bangla": "হ্যাঁ, ভদ্রভাবে কথা বলব।"
+  },
+  {
+    "id": 30,
+    "question_hiragana": "いらっしゃいませと いえますか。",
+    "question_bangla": "“Irasshaimase” বলতে পারবেন?",
+    "answer_hiragana": "はい、いえます。",
+    "answer_bangla": "হ্যাঁ, বলতে পারি।"
+  },
+  {
+    "id": 31,
+    "question_hiragana": "ありがとうございますと いえますか。",
+    "question_bangla": "“ধন্যবাদ” বলতে পারবেন?",
+    "answer_hiragana": "はい、いえます。",
+    "answer_bangla": "হ্যাঁ, বলতে পারি।"
+  },
+  {
+    "id": 32,
+    "question_hiragana": "もうしわけありませんと いえますか。",
+    "question_bangla": "“দুঃখিত/ক্ষমা করবেন” বলতে পারবেন?",
+    "answer_hiragana": "はい、いえます。",
+    "answer_bangla": "হ্যাঁ, বলতে পারি।"
+  },
+  {
+    "id": 33,
+    "question_hiragana": "なんようびに はたらけますか。",
+    "question_bangla": "কোন কোন দিনে কাজ করতে পারবেন?",
+    "answer_hiragana": "げつようびと すいようびと どようびに はたらけます。",
+    "answer_bangla": "সোমবার, বুধবার ও শনিবার কাজ করতে পারব।"
+  },
+  {
+    "id": 34,
+    "question_hiragana": "なんじから はたらけますか。",
+    "question_bangla": "কয়টা থেকে কাজ করতে পারবেন?",
+    "answer_hiragana": "ごご ごじから はたらけます。",
+    "answer_bangla": "বিকেল ৫টা থেকে কাজ করতে পারব।"
+  },
+  {
+    "id": 35,
+    "question_hiragana": "なんじまで はたらけますか。",
+    "question_bangla": "কয়টা পর্যন্ত কাজ করতে পারবেন?",
+    "answer_hiragana": "よる じゅうじまで はたらけます。",
+    "answer_bangla": "রাত ১০টা পর্যন্ত কাজ করতে পারব।"
+  },
+  {
+    "id": 36,
+    "question_hiragana": "いっしゅうかんに なんにち はたらけますか。",
+    "question_bangla": "সপ্তাহে কত দিন কাজ করতে পারবেন?",
+    "answer_hiragana": "いっしゅうかんに みっか はたらけます。",
+    "answer_bangla": "সপ্তাহে তিন দিন কাজ করতে পারব।"
+  },
+  {
+    "id": 37,
+    "question_hiragana": "いっしゅうかんに なんじかん はたらけますか。",
+    "question_bangla": "সপ্তাহে কত ঘণ্টা কাজ করতে পারবেন?",
+    "answer_hiragana": "いっしゅうかんに にじゅうじかんぐらい はたらけます。",
+    "answer_bangla": "সপ্তাহে প্রায় ২০ ঘণ্টা কাজ করতে পারব।"
+  },
+  {
+    "id": 38,
+    "question_hiragana": "どようびに はたらけますか。",
+    "question_bangla": "শনিবার কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、はたらけます。",
+    "answer_bangla": "হ্যাঁ, কাজ করতে পারব।"
+  },
+  {
+    "id": 39,
+    "question_hiragana": "にちようびに はたらけますか。",
+    "question_bangla": "রবিবার কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、はたらけます。",
+    "answer_bangla": "হ্যাঁ, কাজ করতে পারব।"
+  },
+  {
+    "id": 40,
+    "question_hiragana": "しゅくじつに はたらけますか。",
+    "question_bangla": "ছুটির দিনে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、はたらけます。",
+    "answer_bangla": "হ্যাঁ, কাজ করতে পারব।"
+  },
+  {
+    "id": 41,
+    "question_hiragana": "あさ はたらけますか。",
+    "question_bangla": "সকালে কাজ করতে পারবেন?",
+    "answer_hiragana": "がっこうが ないひなら はたらけます。",
+    "answer_bangla": "স্কুল না থাকলে কাজ করতে পারব।"
+  },
+  {
+    "id": 42,
+    "question_hiragana": "ひる はたらけますか。",
+    "question_bangla": "দুপুরে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、ひるも はたらけます。",
+    "answer_bangla": "হ্যাঁ, দুপুরেও কাজ করতে পারব।"
+  },
+  {
+    "id": 43,
+    "question_hiragana": "ゆうがた はたらけますか。",
+    "question_bangla": "সন্ধ্যার দিকে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、ゆうがた はたらけます。",
+    "answer_bangla": "হ্যাঁ, সন্ধ্যার দিকে কাজ করতে পারব।"
+  },
+  {
+    "id": 44,
+    "question_hiragana": "よる はたらけますか。",
+    "question_bangla": "রাতে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、よるも すこし はたらけます。",
+    "answer_bangla": "হ্যাঁ, রাতেও একটু কাজ করতে পারব।"
+  },
+  {
+    "id": 45,
+    "question_hiragana": "がっこうの あとで はたらけますか。",
+    "question_bangla": "স্কুলের পরে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、はたらけます。",
+    "answer_bangla": "হ্যাঁ, কাজ করতে পারব।"
+  },
+  {
+    "id": 46,
+    "question_hiragana": "てすとの まえも はたらけますか。",
+    "question_bangla": "পরীক্ষার আগে কাজ করতে পারবেন?",
+    "answer_hiragana": "てすとの まえは、しふとを そうだんしたいです。",
+    "answer_bangla": "পরীক্ষার আগে শিফট নিয়ে আলোচনা করতে চাই।"
+  },
+  {
+    "id": 47,
+    "question_hiragana": "なつやすみに はたらけますか。",
+    "question_bangla": "গ্রীষ্মের ছুটিতে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、なつやすみに はたらけます。",
+    "answer_bangla": "হ্যাঁ, গ্রীষ্মের ছুটিতে কাজ করতে পারব।"
+  },
+  {
+    "id": 48,
+    "question_hiragana": "ふゆやすみに はたらけますか。",
+    "question_bangla": "শীতের ছুটিতে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、ふゆやすみに はたらけます。",
+    "answer_bangla": "হ্যাঁ, শীতের ছুটিতে কাজ করতে পারব।"
+  },
+  {
+    "id": 49,
+    "question_hiragana": "ながい あいだ はたらけますか。",
+    "question_bangla": "দীর্ঘদিন কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、ながく はたらきたいです。",
+    "answer_bangla": "হ্যাঁ, দীর্ঘদিন কাজ করতে চাই।"
+  },
+  {
+    "id": 50,
+    "question_hiragana": "いつから はたらけますか。",
+    "question_bangla": "কবে থেকে কাজ শুরু করতে পারবেন?",
+    "answer_hiragana": "らいしゅうから はたらけます。",
+    "answer_bangla": "আগামী সপ্তাহ থেকে কাজ করতে পারব।"
+  },
+  {
+    "id": 51,
+    "question_hiragana": "しかくがいかつどうきょかは ありますか。",
+    "question_bangla": "কাজের অনুমতি আছে?",
+    "answer_hiragana": "はい、あります。",
+    "answer_bangla": "হ্যাঁ, আছে।"
+  },
+  {
+    "id": 52,
+    "question_hiragana": "ざいりゅうカードを みせることが できますか。",
+    "question_bangla": "রেসিডেন্স কার্ড দেখাতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, দেখাতে পারব।"
+  },
+  {
+    "id": 53,
+    "question_hiragana": "いっしゅうかんに にじゅうはちじかんまで だいじょうぶですか。",
+    "question_bangla": "সপ্তাহে ২৮ ঘণ্টার নিয়ম ঠিক আছে?",
+    "answer_hiragana": "はい、だいじょうぶです。",
+    "answer_bangla": "হ্যাঁ, ঠিক আছে।"
+  },
+  {
+    "id": 54,
+    "question_hiragana": "がっこうの べんきょうは だいじょうぶですか。",
+    "question_bangla": "স্কুলের পড়াশোনায় সমস্যা হবে না তো?",
+    "answer_hiragana": "はい、べんきょうと しごとを りょうほう がんばります。",
+    "answer_bangla": "হ্যাঁ, পড়াশোনা ও কাজ দুটোই চেষ্টা করব।"
+  },
+  {
+    "id": 55,
+    "question_hiragana": "ごりょうしんは このあるばいとを しっていますか。",
+    "question_bangla": "আপনার বাবা-মা এই কাজের কথা জানেন?",
+    "answer_hiragana": "はい、しっています。",
+    "answer_bangla": "হ্যাঁ, জানেন।"
+  },
+  {
+    "id": 56,
+    "question_hiragana": "がっこうは あるばいとを しても いいですか。",
+    "question_bangla": "স্কুল পার্ট-টাইম কাজ করতে দেয়?",
+    "answer_hiragana": "はい、だいじょうぶです。",
+    "answer_bangla": "হ্যাঁ, সমস্যা নেই।"
+  },
+  {
+    "id": 57,
+    "question_hiragana": "からだは じょうぶですか。",
+    "question_bangla": "শরীর ভালো/সুস্থ আছে?",
+    "answer_hiragana": "はい、じょうぶです。",
+    "answer_bangla": "হ্যাঁ, সুস্থ আছি।"
+  },
+  {
+    "id": 58,
+    "question_hiragana": "たちしごとは だいじょうぶですか。",
+    "question_bangla": "দাঁড়িয়ে কাজ করতে সমস্যা হবে না?",
+    "answer_hiragana": "はい、だいじょうぶです。",
+    "answer_bangla": "হ্যাঁ, সমস্যা হবে না।"
+  },
+  {
+    "id": 59,
+    "question_hiragana": "おもいものを もつことが できますか。",
+    "question_bangla": "ভারী জিনিস তুলতে পারবেন?",
+    "answer_hiragana": "はい、できるだけ がんばります。",
+    "answer_bangla": "হ্যাঁ, যতটা পারি চেষ্টা করব।"
+  },
+  {
+    "id": 60,
+    "question_hiragana": "いそがしい ときも だいじょうぶですか。",
+    "question_bangla": "ব্যস্ত সময়েও পারবেন?",
+    "answer_hiragana": "はい、だいじょうぶです。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 61,
+    "question_hiragana": "まちがえた とき どうしますか。",
+    "question_bangla": "ভুল হলে কী করবেন?",
+    "answer_hiragana": "すぐに あやまって、せんぱいに ほうこくします。",
+    "answer_bangla": "সঙ্গে সঙ্গে ক্ষমা চাইব এবং সিনিয়রকে জানাব।"
+  },
+  {
+    "id": 62,
+    "question_hiragana": "わからない とき どうしますか。",
+    "question_bangla": "না বুঝলে কী করবেন?",
+    "answer_hiragana": "すぐに ききます。",
+    "answer_bangla": "সঙ্গে সঙ্গে জিজ্ঞেস করব।"
+  },
+  {
+    "id": 63,
+    "question_hiragana": "おきゃくさんが おこった とき どうしますか。",
+    "question_bangla": "কাস্টমার রাগ করলে কী করবেন?",
+    "answer_hiragana": "あやまって、ていねいに はなし、せんぱいを よびます。",
+    "answer_bangla": "ক্ষমা চাইব, ভদ্রভাবে কথা বলব এবং সিনিয়রকে ডাকব।"
+  },
+  {
+    "id": 64,
+    "question_hiragana": "おきゃくさんに きかれたら どうしますか。",
+    "question_bangla": "কাস্টমার কিছু জিজ্ঞেস করলে কী করবেন?",
+    "answer_hiragana": "わかることは こたえて、わからない ときは せんぱいに ききます。",
+    "answer_bangla": "যা জানি উত্তর দেব, না জানলে সিনিয়রকে জিজ্ঞেস করব।"
+  },
+  {
+    "id": 65,
+    "question_hiragana": "にほんごが わからない とき どうしますか。",
+    "question_bangla": "জাপানি না বুঝলে কী করবেন?",
+    "answer_hiragana": "もういちど おねがいします と いいます。",
+    "answer_bangla": "বলব, আরেকবার বলবেন দয়া করে।"
+  },
+  {
+    "id": 66,
+    "question_hiragana": "みせの ひとに すぐ きけますか。",
+    "question_bangla": "দোকানের স্টাফকে দ্রুত জিজ্ঞেস করতে পারবেন?",
+    "answer_hiragana": "はい、すぐに ききます。",
+    "answer_bangla": "হ্যাঁ, দ্রুত জিজ্ঞেস করব।"
+  },
+  {
+    "id": 67,
+    "question_hiragana": "ほうれんそうが できますか。",
+    "question_bangla": "রিপোর্ট/যোগাযোগ/পরামর্শ করতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 68,
+    "question_hiragana": "じかんを まもることが できますか。",
+    "question_bangla": "সময় মেনে চলতে পারবেন?",
+    "answer_hiragana": "はい、まもります。",
+    "answer_bangla": "হ্যাঁ, মেনে চলব।"
+  },
+  {
+    "id": 69,
+    "question_hiragana": "おくれそうな とき どうしますか。",
+    "question_bangla": "দেরি হতে পারে মনে হলে কী করবেন?",
+    "answer_hiragana": "すぐに でんわします。",
+    "answer_bangla": "সঙ্গে সঙ্গে ফোন করব।"
+  },
+  {
+    "id": 70,
+    "question_hiragana": "やすみたい とき どうしますか。",
+    "question_bangla": "ছুটি নিতে হলে কী করবেন?",
+    "answer_hiragana": "はやめに そうだんします。",
+    "answer_bangla": "আগেভাগে আলোচনা করব।"
+  },
+  {
+    "id": 71,
+    "question_hiragana": "きゅうに これなくなったら どうしますか。",
+    "question_bangla": "হঠাৎ আসতে না পারলে কী করবেন?",
+    "answer_hiragana": "すぐに でんわして、りゆうを いいます。",
+    "answer_bangla": "সঙ্গে সঙ্গে ফোন করে কারণ বলব।"
+  },
+  {
+    "id": 72,
+    "question_hiragana": "しふとは まもれますか。",
+    "question_bangla": "শিফট ঠিকভাবে মেনে চলতে পারবেন?",
+    "answer_hiragana": "はい、まもれます。",
+    "answer_bangla": "হ্যাঁ, মেনে চলতে পারব।"
+  },
+  {
+    "id": 73,
+    "question_hiragana": "ほかの ひとと いっしょに はたらけますか。",
+    "question_bangla": "অন্যদের সঙ্গে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、いっしょに はたらけます。",
+    "answer_bangla": "হ্যাঁ, একসঙ্গে কাজ করতে পারব।"
+  },
+  {
+    "id": 74,
+    "question_hiragana": "チームで はたらくことは すきですか。",
+    "question_bangla": "টিমে কাজ করতে পছন্দ করেন?",
+    "answer_hiragana": "はい、すきです。",
+    "answer_bangla": "হ্যাঁ, পছন্দ করি।"
+  },
+  {
+    "id": 75,
+    "question_hiragana": "せんぱいの はなしを よく きけますか。",
+    "question_bangla": "সিনিয়রের কথা ভালোভাবে শুনতে পারবেন?",
+    "answer_hiragana": "はい、よく ききます。",
+    "answer_bangla": "হ্যাঁ, মন দিয়ে শুনব।"
+  },
+  {
+    "id": 76,
+    "question_hiragana": "あたらしい ことを おぼえるのは すきですか。",
+    "question_bangla": "নতুন জিনিস শেখা পছন্দ করেন?",
+    "answer_hiragana": "はい、すきです。",
+    "answer_bangla": "হ্যাঁ, পছন্দ করি।"
+  },
+  {
+    "id": 77,
+    "question_hiragana": "わからない ことを めもできますか。",
+    "question_bangla": "না বোঝা বিষয় নোট করতে পারবেন?",
+    "answer_hiragana": "はい、めもします。",
+    "answer_bangla": "হ্যাঁ, নোট করব।"
+  },
+  {
+    "id": 78,
+    "question_hiragana": "すまほを しごとちゅうに つかわないで いられますか。",
+    "question_bangla": "কাজের সময় ফোন ব্যবহার না করে থাকতে পারবেন?",
+    "answer_hiragana": "はい、しごとちゅうは つかいません。",
+    "answer_bangla": "হ্যাঁ, কাজের সময় ব্যবহার করব না।"
+  },
+  {
+    "id": 79,
+    "question_hiragana": "みせの ルールを まもれますか。",
+    "question_bangla": "দোকানের নিয়ম মানতে পারবেন?",
+    "answer_hiragana": "はい、まもれます。",
+    "answer_bangla": "হ্যাঁ, মানতে পারব।"
+  },
+  {
+    "id": 80,
+    "question_hiragana": "ふくそうの ルールを まもれますか。",
+    "question_bangla": "পোশাকের নিয়ম মানতে পারবেন?",
+    "answer_hiragana": "はい、まもれます。",
+    "answer_bangla": "হ্যাঁ, মানতে পারব।"
+  },
+  {
+    "id": 81,
+    "question_hiragana": "かみのけの ルールは だいじょうぶですか。",
+    "question_bangla": "চুলের নিয়ম ঠিক আছে?",
+    "answer_hiragana": "はい、だいじょうぶです。",
+    "answer_bangla": "হ্যাঁ, ঠিক আছে।"
+  },
+  {
+    "id": 82,
+    "question_hiragana": "つめを みじかく できますか。",
+    "question_bangla": "নখ ছোট রাখতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 83,
+    "question_hiragana": "きれいに して はたらけますか。",
+    "question_bangla": "পরিষ্কার-পরিচ্ছন্নভাবে কাজ করতে পারবেন?",
+    "answer_hiragana": "はい、きれいにして はたらきます。",
+    "answer_bangla": "হ্যাঁ, পরিষ্কারভাবে কাজ করব।"
+  },
+  {
+    "id": 84,
+    "question_hiragana": "てを よく あらえますか。",
+    "question_bangla": "ভালোভাবে হাত ধুতে পারবেন?",
+    "answer_hiragana": "はい、よく あらいます。",
+    "answer_bangla": "হ্যাঁ, ভালোভাবে ধোব।"
+  },
+  {
+    "id": 85,
+    "question_hiragana": "たべものを あつかうのは だいじょうぶですか。",
+    "question_bangla": "খাবার সামলানো ঠিক আছে?",
+    "answer_hiragana": "はい、てを あらって、きれいに あつかいます。",
+    "answer_bangla": "হ্যাঁ, হাত ধুয়ে পরিষ্কারভাবে সামলাব।"
+  },
+  {
+    "id": 86,
+    "question_hiragana": "あげものを あつかうのは だいじょうぶですか。",
+    "question_bangla": "ফ্রাইড ফুড সামলানো ঠিক আছে?",
+    "answer_hiragana": "はい、きをつけて あつかいます。",
+    "answer_bangla": "হ্যাঁ, সাবধানে সামলাব।"
+  },
+  {
+    "id": 87,
+    "question_hiragana": "おべんとうを ならべることが できますか。",
+    "question_bangla": "বেন্তো সাজাতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 88,
+    "question_hiragana": "のみものを ならべることが できますか。",
+    "question_bangla": "পানীয় সাজাতে পারবেন?",
+    "answer_hiragana": "はい、できます。",
+    "answer_bangla": "হ্যাঁ, পারব।"
+  },
+  {
+    "id": 89,
+    "question_hiragana": "タバコの なまえを おぼえられますか。",
+    "question_bangla": "সিগারেটের নাম মনে রাখতে পারবেন?",
+    "answer_hiragana": "はい、すこしずつ おぼえます。",
+    "answer_bangla": "হ্যাঁ, ধীরে ধীরে মনে রাখব।"
+  },
+  {
+    "id": 90,
+    "question_hiragana": "おかねを たいせつに あつかえますか。",
+    "question_bangla": "টাকা সাবধানে সামলাতে পারবেন?",
+    "answer_hiragana": "はい、たいせつに あつかいます。",
+    "answer_bangla": "হ্যাঁ, সাবধানে সামলাব।"
+  },
+  {
+    "id": 91,
+    "question_hiragana": "おつりを まちがえないように できますか。",
+    "question_bangla": "ভাংতি ভুল না করার চেষ্টা করতে পারবেন?",
+    "answer_hiragana": "はい、よく かくにんします。",
+    "answer_bangla": "হ্যাঁ, ভালোভাবে চেক করব।"
+  },
+  {
+    "id": 92,
+    "question_hiragana": "レジの がめんを よく みることが できますか。",
+    "question_bangla": "রেজির স্ক্রিন ভালোভাবে দেখতে পারবেন?",
+    "answer_hiragana": "はい、よく みます。",
+    "answer_bangla": "হ্যাঁ, ভালোভাবে দেখব।"
+  },
+  {
+    "id": 93,
+    "question_hiragana": "バーコードを よく かくにんできますか。",
+    "question_bangla": "বারকোড ভালোভাবে চেক করতে পারবেন?",
+    "answer_hiragana": "はい、よく かくにんします。",
+    "answer_bangla": "হ্যাঁ, ভালোভাবে চেক করব।"
+  },
+  {
+    "id": 94,
+    "question_hiragana": "みせが ひまな とき なにを しますか。",
+    "question_bangla": "দোকান ফাঁকা থাকলে কী করবেন?",
+    "answer_hiragana": "そうじや しなだしを します。",
+    "answer_bangla": "পরিষ্কার ও পণ্য সাজানোর কাজ করব।"
+  },
+  {
+    "id": 95,
+    "question_hiragana": "みせが いそがしい とき なにを しますか。",
+    "question_bangla": "দোকান ব্যস্ত থাকলে কী করবেন?",
+    "answer_hiragana": "おきゃくさんを たいせつにして、はやく うごきます。",
+    "answer_bangla": "কাস্টমারকে গুরুত্ব দিয়ে দ্রুত কাজ করব।"
+  },
+  {
+    "id": 96,
+    "question_hiragana": "このしごとで なにを がんばりたいですか。",
+    "question_bangla": "এই কাজে কী বিষয়ে চেষ্টা করতে চান?",
+    "answer_hiragana": "せっきゃくと にほんごを がんばりたいです。",
+    "answer_bangla": "কাস্টমার সার্ভিস ও জাপানি ভাষায় চেষ্টা করতে চাই।"
+  },
+  {
+    "id": 97,
+    "question_hiragana": "あなたの いいところは なんですか。",
+    "question_bangla": "আপনার ভালো দিক কী?",
+    "answer_hiragana": "まじめで、じかんを まもるところです。",
+    "answer_bangla": "আমি পরিশ্রমী/দায়িত্বশীল এবং সময় মেনে চলি।"
+  },
+  {
+    "id": 98,
+    "question_hiragana": "あなたの にがてな ことは なんですか。",
+    "question_bangla": "আপনার দুর্বল/কঠিন লাগে এমন বিষয় কী?",
+    "answer_hiragana": "まだ にほんごが じょうずではありません。でも べんきょうしています。",
+    "answer_bangla": "আমার জাপানি এখনো ভালো না। তবে আমি পড়ছি।"
+  },
+  {
+    "id": 99,
+    "question_hiragana": "さいごに なにか しつもんは ありますか。",
+    "question_bangla": "শেষে আপনার কোনো প্রশ্ন আছে?",
+    "answer_hiragana": "しごとの ルールを おしえていただきたいです。",
+    "answer_bangla": "কাজের নিয়মগুলো জানতে চাই।"
+  },
+  {
+    "id": 100,
+    "question_hiragana": "いつまで はたらきたいですか。",
+    "question_bangla": "কতদিন পর্যন্ত কাজ করতে চান?",
+    "answer_hiragana": "できれば ながく はたらきたいです。",
+    "answer_bangla": "সম্ভব হলে দীর্ঘদিন কাজ করতে চাই।"
+  }
+];
+
+    let currentIndex = 0;
+    let doneSet = new Set();
+    let voicesReady = false;
+
+    const els = {
+      list: document.getElementById("questionList"),
+      search: document.getElementById("searchInput"),
+      totalCount: document.getElementById("totalCount"),
+      currentNo: document.getElementById("currentNo"),
+      doneCount: document.getElementById("doneCount"),
+      progressFill: document.getElementById("progressFill"),
+      progressLabel: document.getElementById("progressLabel"),
+      qH: document.getElementById("questionHiragana"),
+      qB: document.getElementById("questionBangla"),
+      aH: document.getElementById("answerHiragana"),
+      aB: document.getElementById("answerBangla"),
+      qWave: document.getElementById("questionWave"),
+      aWave: document.getElementById("answerWave"),
+      speed: document.getElementById("speed")
+    };
+
+    function makeWave(el) {
+      el.innerHTML = "";
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "bar";
+        span.textContent = "";
+        el.appendChild(span);
+      }
+      const text = document.createElement("span");
+      text.style.marginLeft = "8px";
+      text.style.fontSize = "13px";
+      text.textContent = "IIIIIIIIIIII";
+      el.appendChild(text);
+    }
+
+    makeWave(els.qWave);
+    makeWave(els.aWave);
+
+    function current() {
+      return DATA[currentIndex];
+    }
+
+    function resetText() {
+      els.qH.className = "jp placeholder";
+      els.qB.className = "bn placeholder";
+      els.aH.className = "jp placeholder";
+      els.aB.className = "bn placeholder";
+      els.qH.textContent = "Click Hiragana to show the question.";
+      els.qB.textContent = "বাংলা দেখতে Bangla চাপো।";
+      els.aH.textContent = "Click Hiragana to show the answer.";
+      els.aB.textContent = "উত্তরের বাংলা দেখতে Bangla চাপো।";
+      hideWave("question");
+      hideWave("answer");
+    }
+
+    function updateProgress() {
+      els.totalCount.textContent = DATA.length;
+      els.currentNo.textContent = currentIndex + 1;
+      els.doneCount.textContent = doneSet.size;
+      els.progressLabel.textContent = `Question ${currentIndex + 1} of ${DATA.length}`;
+      els.progressFill.style.width = `${((currentIndex + 1) / DATA.length) * 100}%`;
+
+      document.querySelectorAll(".q-item").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.index) === currentIndex);
+      });
+    }
+
+    function loadQuestion(index, autoAudio = false) {
+      if (index < 0) index = DATA.length - 1;
+      if (index >= DATA.length) index = 0;
+      currentIndex = index;
+      resetText();
+      updateProgress();
+      const active = document.querySelector(`.q-item[data-index="${currentIndex}"]`);
+      if (active) active.scrollIntoView({ block: "nearest" });
+      if (autoAudio) playQuestionAudio();
+    }
+
+    function renderList(filter = "") {
+      const term = filter.trim().toLowerCase();
+      els.list.innerHTML = "";
+      DATA.forEach((item, index) => {
+        const searchText = `${item.question_hiragana} ${item.question_bangla} ${item.answer_hiragana} ${item.answer_bangla}`.toLowerCase();
+        if (term && !searchText.includes(term)) return;
+        const btn = document.createElement("button");
+        btn.className = "q-item";
+        btn.dataset.index = index;
+        btn.innerHTML = `
+          <div><span class="q-num">${item.id}</span><span class="q-title">${escapeHTML(item.question_hiragana)}</span></div>
+          <div class="q-bn">${escapeHTML(item.question_bangla)}</div>
+        `;
+        btn.onclick = () => loadQuestion(index, false);
+        els.list.appendChild(btn);
+      });
+      updateProgress();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showQuestionHiragana() {
+      els.qH.className = "jp";
+      els.qH.textContent = current().question_hiragana;
+    }
+
+    function showQuestionBangla() {
+      els.qB.className = "bn";
+      els.qB.textContent = current().question_bangla;
+    }
+
+    function showAnswerHiragana() {
+      els.aH.className = "jp";
+      els.aH.textContent = current().answer_hiragana;
+      doneSet.add(currentIndex);
+      updateProgress();
+    }
+
+    function showAnswerBangla() {
+      els.aB.className = "bn";
+      els.aB.textContent = current().answer_bangla;
+    }
+
+    function showWave(which) {
+      const el = which === "answer" ? els.aWave : els.qWave;
+      el.classList.add("active");
+    }
+
+    function hideWave(which) {
+      const el = which === "answer" ? els.aWave : els.qWave;
+      el.classList.remove("active");
+    }
+
+    function getJapaneseVoice() {
+      const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === "ja-jp") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) ||
+        null
+      );
+    }
+
+    function speakJapanese(text, which) {
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, this browser does not support speech audio.");
+        return;
+      }
+
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ja-JP";
+      utterance.rate = Number(els.speed.value || 0.78);
+      utterance.pitch = 1;
+      utterance.volume = 1;
+
+      const voice = getJapaneseVoice();
+      if (voice) utterance.voice = voice;
+
+      showWave(which);
+      utterance.onend = () => hideWave(which);
+      utterance.onerror = () => hideWave(which);
+      speechSynthesis.speak(utterance);
+    }
+
+    function playQuestionAudio() {
+      speakJapanese(current().question_hiragana, "question");
+    }
+
+    function playAnswerAudio() {
+      speakJapanese(current().answer_hiragana, "answer");
+      doneSet.add(currentIndex);
+      updateProgress();
+    }
+
+    function startPractice() {
+      loadQuestion(currentIndex, true);
+    }
+
+    function nextQuestion() {
+      loadQuestion(currentIndex + 1, true);
+    }
+
+    function prevQuestion() {
+      loadQuestion(currentIndex - 1, false);
+    }
+
+    function randomQuestion() {
+      let next = Math.floor(Math.random() * DATA.length);
+      if (DATA.length > 1 && next === currentIndex) next = (next + 1) % DATA.length;
+      loadQuestion(next, true);
+    }
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.onvoiceschanged = () => { voicesReady = true; };
+      speechSynthesis.getVoices();
+    }
+
+    els.search.addEventListener("input", e => renderList(e.target.value));
+
+    renderList();
+    loadQuestion(0, false);
+  </script>
+</body>
+</html>
